@@ -108,7 +108,7 @@ Finally, I built a dashboard to practice data visualization and to see how my tu
 - **Busiest times:** a weekday × start-hour heatmap
 - **Filters:** tutee and month. Clicking a tutee's bar filters the whole dashboard.
 
-## Key findings (all tutees, May–Oct 2026)
+## Key findings (all tutees, May–Nov 2026)
 
 - **Income follows the school calendar.** Earnings totalled PHP 115,725 from May to November. They peaked during the August and October exam months (PHP 25,100 and PHP 24,075) and were lowest during the May and June summer break.
 - **One tutee brings in about a third of the income.** Miguel accounts for PHP 40,050 (35%) over 76 hours, so losing that one family would have a big effect.
