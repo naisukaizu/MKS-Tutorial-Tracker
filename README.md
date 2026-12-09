@@ -27,7 +27,7 @@ In the past, I recorded everything manually in one table. After studying some da
 
 | Table | Columns | Purpose |
 |---|---|---|
-| `tutees` | Tutee ID, Tutee Name, Parent/Guardian, Subject | One row per tutee |
+| `tutees` | Tutee ID, Tutee Name, Parent/Guardian, Subject, Flat Fee (PHP) | One row per tutee |
 | `rates` | Tutee ID, Effective From, Rate (PHP/hr) | Rate history: a new row whenever a rate changes |
 | `sessions` | Session ID, Tutee ID, Date, Start Time, End Time, Paid, Date Paid, plus calculated columns | One row per session |
 
