@@ -23,7 +23,7 @@ I was blessed with so many clients (whom I lovingly call tutees) that keeping tr
 
 ### 1. Data model
 
-In the past, I recorded everything manually in one table. After studying some data analysis techniques, especially data modeling, I split it into the three tables below::
+In the past, I recorded everything manually in one table. After studying some data analysis techniques, especially data modeling, I split it into the three tables below:
 
 | Table | Columns | Purpose |
 |---|---|---|
@@ -43,7 +43,7 @@ In the past, I had to type each tutee’s rate by hand, either from memory or by
 - **Hours:** from start and end times: `(End − Start) × 24`
 - **Rate on the session date:** the latest rate that took effect on or before that day:
   ```
-  =XLOOKUP(1, (rates!A:A = B2) * (rates!B:B <= C2), rates!C:C, "", 0, -1)
+  =XLOOKUP(1, (Rates!A:A = B2) * (Rates!B:B <= C2), Rates!C:C, "", 0, -1)
   ```
   The two conditions are multiplied, so only rows that match the tutee **and** started on or before the session date return 1. Search mode `-1` searches from the bottom, so it returns the most recent of those rates.
 - **Fee:** Hours × Rate
@@ -66,7 +66,7 @@ Before this, I had to type out every balance reminder to parents and guardians b
 - **`balances`:**
   - Each tutee's unpaid balance (`SUMIFS`)
   - The earliest and latest unpaid session dates (`MINIFS`, `MAXIFS`)
-  - A ready-to-send **payment reminder message** built with `TEXT` and `&`, for example: *"Good day! The current balance for Miguel Santos's sessions from … to … is PHP 3,575.00…"*
+  - A ready-to-send **payment reminder message** built with `TEXT` and `&`, for example: *"Good day! The current balance for Miguel Santos's sessions from … to … is PHP 7,150.00…"*
 
 ![Balances sheet with reminder messages](images/balances-sheet.png)
 *Each tutee's unpaid balance, the dates of their unpaid sessions, and a ready-to-send reminder message.*
@@ -89,13 +89,13 @@ Conditional formatting can't refer to another tab directly, which is why the rul
 
 #### When are sessions booked? (weekday-by-hour heatmap)
 
-A grid of weekdays by hour shows when sessions are usually booked. My first version used a pivot table, but a pivot table only shows hours that have sessions. Empty hours disappeared, so the grid had gaps and the busy times were hard to compare. I rebuilt it as a fixed grid with every hour from 8 AM to 10 PM, counting sessions with COUNTIFS so empty slots show as zero.
+A grid of weekdays by hour shows when sessions are usually booked. My first version used a pivot table, but a pivot table only shows hours that have sessions. Empty hours disappeared, so the grid had gaps and the busy times were hard to compare. I rebuilt it as a fixed grid with every hour from 8 AM to 10 PM, counting sessions with COUNTIFS so empty slots show as zero. 
 
 ```
 =COUNTIFS(Sessions!$M:$M, B$1, Sessions!$N:$N, $A2)
 ```
 
-Hours are shown in 12-hour format for readability, and the 24-hour helper column the formula uses is hidden. Each session is counted at its start hour only, and flat-fee consultations have no time, so they aren't counted.
+M and N are helper columns holding each session's weekday and start hour. Hours are shown in 12-hour format for readability, and the 24-hour helper column the formula uses is hidden. Each session is counted at its start hour only, and flat-fee consultations have no time, so they aren't counted.
 
 ### 4. Dashboard (Tableau Public)
 
