@@ -7,7 +7,7 @@ A payment tracker for private tutoring, built in **Google Sheets** and visualize
 
 ![Dashboard](images/dashboard.png)
 
-> **Note:** all names and records are fictional sample data (137 sessions, 7 tutees, May–October 2026).
+> **Note:** all names and records are fictional sample data (171 sessions, 8 tutees, May–November 2026).
 
 ---
 
