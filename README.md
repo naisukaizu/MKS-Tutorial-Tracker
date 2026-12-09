@@ -49,6 +49,16 @@ In the past, I had to type each tutee’s rate by hand, either from memory or by
 - **Fee:** Hours × Rate
 - **Days to pay:** Date Paid − Session Date
 
+#### Flat-fee consultations
+
+One tutee has a special arrangement. When a regular session can't happen, the student sends homework questions instead and pays a flat PHP 250. These rows have no start or end time, so the Fee formula checks for a blank start time first and looks up the tutee's flat fee instead of multiplying hours by rate.
+
+```
+=IF(D2="", XLOOKUP(B2, Tutees!A:A, Tutees!E:E, ""), IF(I2="", "", I2*J2))
+```
+
+The flat fee is stored in the Tutees table rather than typed into the formula. If another family asks for a similar arrangement, I only need to enter a number in one cell.
+
 ### 3. Outputs (Google Sheets)
 
 Before this, I had to type out every balance reminder to parents and guardians by hand. Now Google Sheets formulas generate the message for me, ready to send.
@@ -67,6 +77,26 @@ Before this, I had to type out every balance reminder to parents and guardians b
 ![Statement of unpaid sessions for one tutee](images/statement-sheet.png)
 *Select a Tutee ID in the top cell and the statement lists only that family's unpaid sessions, with a total.*
 
+#### Highlighting the day's sessions
+
+Conditional formatting highlights every session on the report date, so I can see the day's schedule at a glance. In my own tracker the rule uses `TODAY()`. This sample is a snapshot, so the date is fixed at 30 November 2026 in a hidden Settings tab. That way the feature still shows on the sample data, whenever someone opens it.
+
+```
+=$C2=INDIRECT("Settings!B1")
+```
+
+Conditional formatting can't refer to another tab directly, which is why the rule uses `INDIRECT`.
+
+#### When are sessions booked? (weekday-by-hour heatmap)
+
+A grid of weekdays by hour shows when sessions are usually booked. My first version used a pivot table, but a pivot table only shows hours that have sessions. Empty hours disappeared, so the grid had gaps and the busy times were hard to compare. I rebuilt it as a fixed grid with every hour from 8 AM to 10 PM, counting sessions with COUNTIFS so empty slots show as zero.
+
+```
+=COUNTIFS(Sessions!$M:$M, B$1, Sessions!$N:$N, $A2)
+```
+
+Hours are shown in 12-hour format for readability, and the 24-hour helper column the formula uses is hidden. Each session is counted at its start hour only, and flat-fee consultations have no time, so they aren't counted.
+
 ### 4. Dashboard (Tableau Public)
 
 Finally, I built a dashboard to practice data visualization and to see how my tutoring is going at a glance.
@@ -80,9 +110,11 @@ Finally, I built a dashboard to practice data visualization and to see how my tu
 
 ## Key findings (all tutees, May–Oct 2026)
 
-- **₱92,725 earned** over 137 sessions (204.5 hours). Earnings **peaked in August**.
-- **Two tutees take 12–15 days to pay** against a 7.3-day average, and together they hold **all ₱5,150** of the unpaid balance. Everyone else pays within about 1–5 days.
-- **Most sessions are on weekday evenings (around 6–7 pm) and Saturday mornings.**
+- **Income follows the school calendar.** Earnings totalled PHP 115,725 from May to November. They peaked during the August and October exam months (PHP 25,100 and PHP 24,075) and were lowest during the May and June summer break.
+- **One tutee brings in about a third of the income.** Miguel accounts for PHP 40,050 (35%) over 76 hours, so losing that one family would have a big effect.
+- **Two families hold almost all the unpaid fees.** Miguel and Lia take 14.5 and 12.1 days on average to pay (up to 25 and 24 days). Every other tutee averages under 6 days. Together they owe PHP 10,750 of the PHP 11,425 unpaid (94%), and Lia's oldest unpaid session is 80 days old. A reminder after 7 days, starting with these two families, would address most of it.
+- **The September rate increases added PHP 2,975.** That's the difference between the new and old rates for the 59.5 hours billed since September 1. Comparing months before and after the increase wouldn't work, because exam season and summer break change the totals more than the rate does.
+- **Demand is after school and on Saturday mornings.** The busiest slots are Thursday and Friday at 6 PM (14 sessions each), then Tuesday at 5 PM and Saturday at 10 AM (13 each).
 
 **What I'd do with this:**
 - Send reminders sooner to the two slow-paying families, using the generated messages.
@@ -97,7 +129,7 @@ Finally, I built a dashboard to practice data visualization and to see how my tu
 
 ## Tools
 
-Google Sheets (XLOOKUP, SUMIFS, MINIFS, MAXIFS, FILTER, TEXT, pivot tables) · Tableau Public (calculated fields, reference lines, dashboard actions)
+Google Sheets (XLOOKUP, SUMIFS, MINIFS/MAXIFS, COUNTIFS, FILTER, TEXT, INDIRECT, conditional formatting, data validation) · Tableau Public (calculated fields, reference lines, dashboard actions)
 
 ## Files
 
