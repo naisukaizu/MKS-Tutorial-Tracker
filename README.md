@@ -2,7 +2,7 @@
 
 A payment tracker for private tutoring, built in **Google Sheets** and visualized in **Tableau**. It calculates fees from session times and a rate history, tracks unpaid balances, writes payment reminders, and shows earnings and payment patterns on an interactive dashboard.
 
-🔗 **[Interactive dashboard (Tableau Public)](https://public.tableau.com/app/profile/marvic.kaizz.sobrevi.as/viz/TutorialTracker/TutorialTrackerEarningsandPaymentsMayOct2026)**
+🔗 **[Interactive dashboard (Tableau Public)](https://public.tableau.com/app/profile/marvic.kaizz.sobrevi.as/viz/TutorialTracker/TutorialTrackerEarningsandPaymentsMayNov2026)**
 🔗 **[Live spreadsheet (Google Sheets, view only)](https://docs.google.com/spreadsheets/d/1YoltnZhgTLZWxXzjNFrDjriGGKYFr0Jatt-nSDT1sRc)**
 
 ![Dashboard](images/dashboard.png)
